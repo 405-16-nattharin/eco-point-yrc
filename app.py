@@ -213,20 +213,38 @@ init_db()
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap');
+:root { --eco:#167447; --eco-dark:#105637; --eco-soft:#e9f7ed; --ink:#173b2b; --muted:#6b8174; }
 html, body, [class*="css"] {font-family:'Prompt',sans-serif;}
-.stApp {background:linear-gradient(135deg,#f2fbf1 0%,#f5f8ff 58%,#fffdf1 100%);}
-[data-testid="stHeader"] {background:transparent;}
-.hero {padding:24px 28px;border-radius:23px;background:linear-gradient(110deg,#d9f99d,#b9f3c4 52%,#d9efff);border:1px solid #c8e8c6;box-shadow:0 8px 25px #245b3b12;margin-bottom:18px;color:#124b36;}
-.hero h1 {font-size:2rem;margin:0;font-weight:700;}
-.hero p {margin:5px 0 0;color:#38634b;}
-.metric {background:white;border:1px solid #dcebdc;border-radius:17px;padding:15px 17px;min-height:108px;box-shadow:0 4px 15px #245b3b0a;}
-.metric-label {color:#688072;font-size:.9rem;}
-.metric-value {font-size:1.8rem;font-weight:700;color:#17643f;}
-.panel {background:#ffffffd9;border:1px solid #dcebdc;border-radius:18px;padding:17px 20px;margin:8px 0 15px;}
-div.stButton>button,div.stFormSubmitButton>button {border:0;border-radius:13px;background:linear-gradient(90deg,#23834e,#56b86b);color:white;font-weight:600;min-height:43px;}
-div.stButton>button:hover,div.stFormSubmitButton>button:hover {color:white;background:#176b3e;}
-[data-testid="stSidebar"] {background:#eff9ed;}
+.stApp {background:radial-gradient(circle at 8% 5%,#e7f9d9 0,transparent 27%),radial-gradient(circle at 92% 8%,#e2f2ff 0,transparent 26%),linear-gradient(145deg,#f7fcf6 0%,#f5f8fb 58%,#fffdf5 100%);color:var(--ink);}
+[data-testid="stHeader"] {background:rgba(247,252,246,.72);backdrop-filter:blur(12px);}
+.block-container {max-width:1280px;padding-top:2rem;padding-bottom:3rem;}
+.hero {position:relative;overflow:hidden;padding:27px 32px;border-radius:26px;background:linear-gradient(112deg,#d8f69a 0%,#b8efc7 48%,#d8efff 100%);border:1px solid #cce8cb;box-shadow:0 12px 32px rgba(25,94,56,.10);margin-bottom:22px;color:#104b32;}
+.hero:after {content:'♻';position:absolute;right:28px;top:-24px;font-size:112px;line-height:1;opacity:.11;transform:rotate(-13deg);}
+.hero h1 {font-size:clamp(1.55rem,3vw,2.25rem);margin:0;font-weight:800;letter-spacing:-.5px;}
+.hero p {margin:8px 0 0;color:#38634b;font-size:.98rem;}
+.metric {background:linear-gradient(145deg,#fff,#f7fcf8);border:1px solid #dcecdf;border-radius:20px;padding:18px 19px;min-height:112px;box-shadow:0 7px 22px rgba(30,82,53,.055);transition:transform .18s ease,box-shadow .18s ease;}
+.metric:hover {transform:translateY(-2px);box-shadow:0 12px 26px rgba(30,82,53,.10);}
+.metric-label {color:#6c8375;font-size:.88rem;font-weight:500;}
+.metric-value {font-size:1.85rem;font-weight:800;color:#17643f;margin-top:5px;line-height:1.25;}
+.panel {background:rgba(255,255,255,.88);border:1px solid #dcebdc;border-radius:20px;padding:19px 22px;margin:9px 0 17px;box-shadow:0 7px 22px rgba(30,82,53,.045);}
+h1,h2,h3,h4 {color:#174b33;letter-spacing:-.2px;}
+h2 {font-weight:700!important;} h3,h4 {font-weight:650!important;}
+[data-testid="stSidebar"] {background:linear-gradient(180deg,#eaf7e9 0%,#f4faf2 100%);border-right:1px solid #d7e9d7;}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2 {color:#145b39;font-weight:800;}
+[data-testid="stSidebar"] [role="radiogroup"] label {padding:8px 10px;border-radius:11px;margin:2px 0;}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {background:#dff1df;}
+.stButton>button,.stFormSubmitButton>button,.stDownloadButton>button {border:0;border-radius:13px;background:linear-gradient(100deg,#19784a,#4db66a);color:white;font-weight:650;min-height:43px;box-shadow:0 4px 12px rgba(30,120,72,.15);transition:all .18s ease;}
+.stButton>button:hover,.stFormSubmitButton>button:hover,.stDownloadButton>button:hover {color:white;background:linear-gradient(100deg,#125d39,#319b55);transform:translateY(-1px);box-shadow:0 7px 16px rgba(30,120,72,.2);border:0;}
+.stTextInput input,.stNumberInput input,.stSelectbox div[data-baseweb="select"]>div {border-radius:12px!important;border-color:#d6e5d9!important;background:#fff!important;}
+.stTextInput input:focus,.stNumberInput input:focus {border-color:#4ca96a!important;box-shadow:0 0 0 2px #4ca96a22!important;}
+[data-testid="stForm"] {background:rgba(255,255,255,.76);border:1px solid #deebdf;border-radius:18px;padding:18px 20px;}
+[data-testid="stDataFrame"] {border:1px solid #dce9de;border-radius:14px;overflow:hidden;}
+[data-testid="stAlert"] {border-radius:14px;}
+[data-testid="stProgressBar"] > div {border-radius:99px;}
+hr {border-color:#dce9de!important;}
+[data-testid="stMetric"] {background:#fff;border:1px solid #dcebdc;border-radius:16px;padding:14px;}
+@media (max-width: 700px) {.block-container{padding:1rem .8rem 2rem}.hero{padding:21px 20px}.hero:after{font-size:75px;right:12px;top:-8px}.metric{min-height:95px;padding:13px}.metric-value{font-size:1.5rem}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -305,7 +323,7 @@ if "user" not in st.session_state:
             else:
                 st.error("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง หรือบัญชีถูกระงับ")
         st.markdown('</div>', unsafe_allow_html=True)
-        st.caption("บัญชีผู้ดูแลเริ่มต้น: admin / YRCadmin@1234 — กรุณาเปลี่ยนรหัสผ่านทันทีหลังเข้าสู่ระบบครั้งแรก")
+        st.caption("สำหรับผู้ดูแลระบบ: ใช้บัญชีที่ได้รับจากผู้ดูแลโครงการ และเปลี่ยนรหัสผ่านทันทีหลังเข้าสู่ระบบครั้งแรก")
     st.stop()
 
 user = st.session_state["user"]
@@ -520,3 +538,4 @@ elif menu == "🔑 เปลี่ยนรหัสผ่าน":
             else:
                 conn.execute("UPDATE users SET password_hash=? WHERE id=?", (hash_password(new), user["id"]))
                 st.success("เปลี่ยนรหัสผ่านเรียบร้อยแล้ว")
+
