@@ -221,6 +221,13 @@ html, body, [class*="css"] {font-family:'Prompt',sans-serif;}
 .block-container {max-width:1280px;padding-top:2rem;padding-bottom:3rem;}
 .hero {position:relative;overflow:hidden;padding:27px 32px;border-radius:26px;background:linear-gradient(112deg,#d8f69a 0%,#b8efc7 48%,#d8efff 100%);border:1px solid #cce8cb;box-shadow:0 12px 32px rgba(25,94,56,.10);margin-bottom:22px;color:#104b32;}
 .hero:after {content:'♻';position:absolute;right:28px;top:-24px;font-size:112px;line-height:1;opacity:.11;transform:rotate(-13deg);}
+.hero:before {content:'🌱  🍃  🌎';position:absolute;right:30px;bottom:16px;font-size:25px;letter-spacing:8px;opacity:.62;white-space:nowrap;}
+.icon-pill {display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#e5f7e8,#d9efff);font-size:21px;margin-right:9px;box-shadow:inset 0 0 0 1px #d3e9d7;}
+.section-title {display:flex;align-items:center;gap:10px;margin:8px 0 14px;color:#174b33;font-size:1.22rem;font-weight:750;}
+.section-icon {display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(145deg,#e4f6d8,#dff2ee);font-size:23px;box-shadow:0 4px 12px rgba(30,100,60,.08);}
+.eco-note {border:1px solid #d7ead9;background:linear-gradient(110deg,#f0fae9,#f0f8ff);border-radius:16px;padding:13px 16px;color:#315b42;margin:10px 0 16px;}
+[data-testid='stSidebar'] [data-testid='stMarkdownContainer'] p {color:#426650;}
+[data-testid='stSidebar'] [role='radiogroup'] label p {font-weight:550;}
 .hero h1 {font-size:clamp(1.55rem,3vw,2.25rem);margin:0;font-weight:800;letter-spacing:-.5px;}
 .hero p {margin:8px 0 0;color:#38634b;font-size:.98rem;}
 .metric {background:linear-gradient(145deg,#fff,#f7fcf8);border:1px solid #dcecdf;border-radius:20px;padding:18px 19px;min-height:112px;box-shadow:0 7px 22px rgba(30,82,53,.055);transition:transform .18s ease,box-shadow .18s ease;}
@@ -244,7 +251,7 @@ h2 {font-weight:700!important;} h3,h4 {font-weight:650!important;}
 [data-testid="stProgressBar"] > div {border-radius:99px;}
 hr {border-color:#dce9de!important;}
 [data-testid="stMetric"] {background:#fff;border:1px solid #dcebdc;border-radius:16px;padding:14px;}
-@media (max-width: 700px) {.block-container{padding:1rem .8rem 2rem}.hero{padding:21px 20px}.hero:after{font-size:75px;right:12px;top:-8px}.metric{min-height:95px;padding:13px}.metric-value{font-size:1.5rem}}
+@media (max-width: 700px) {.block-container{padding:1rem .8rem 2rem}.hero{padding:21px 20px}.hero:after{font-size:75px;right:12px;top:-8px}.hero:before{font-size:17px;right:12px;bottom:8px;letter-spacing:2px}.section-icon{width:36px;height:36px;font-size:20px}.metric{min-height:95px;padding:13px}.metric-value{font-size:1.5rem}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -304,13 +311,13 @@ def certificate_pdf(student, points):
 # Login screen
 if "user" not in st.session_state:
     st.markdown("""
-    <div class="hero"><h1>♻️ Eco-Point YRC School</h1>
+    <div class="hero"><h1>🌿 ♻️ Eco-Point YRC School</h1>
     <p>ระบบสะสมคะแนนการคัดแยกขยะ · โรงเรียนยุพราชวิทยาลัย</p></div>
     """, unsafe_allow_html=True)
     left, center, right = st.columns([1, 1.2, 1])
     with center:
         st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.subheader("🔐 เข้าสู่ระบบ")
+        st.markdown('<div class="section-title"><span class="section-icon">🔐</span>เข้าสู่ระบบสมาชิก</div>', unsafe_allow_html=True)
         with st.form("login"):
             username = st.text_input("ชื่อผู้ใช้")
             password = st.text_input("รหัสผ่าน", type="password")
@@ -328,26 +335,27 @@ if "user" not in st.session_state:
 
 user = st.session_state["user"]
 with st.sidebar:
-    st.markdown("## ♻️ Eco-Point YRC")
+    st.markdown("## 🌿 Eco-Point YRC")
+    st.markdown('<div class="eco-note">♻️ <b>แยกขยะให้ถูกวิธี</b><br><small>สะสมแต้ม สร้างโลกสีเขียวไปด้วยกัน</small></div>', unsafe_allow_html=True)
     st.caption(f"เข้าสู่ระบบ: {user['username']} · {'ผู้ดูแลระบบ' if user['role']=='admin' else 'นักเรียน'}")
     if user["role"] == "admin":
-        menu = st.radio("เมนู", ["🏠 ภาพรวม", "📝 บันทึกคะแนน", "👩‍🎓 จัดการนักเรียน", "🏆 ตารางคะแนนและประวัติ", "⚙️ ตั้งค่ารางวัล / สำรองข้อมูล", "🔑 เปลี่ยนรหัสผ่าน"])
+        menu = st.radio("เมนู", ["🏡 ภาพรวมกิจกรรม", "♻️ บันทึกการแยกขยะ", "🎓 จัดการนักเรียน", "🏅 ตารางคะแนนและประวัติ", "🛠️ ตั้งค่าระบบ / สำรองข้อมูล", "🔒 เปลี่ยนรหัสผ่าน"])
     else:
-        menu = st.radio("เมนู", ["🙋 คะแนนของฉัน", "🔑 เปลี่ยนรหัสผ่าน"])
+        menu = st.radio("เมนู", ["🌟 คะแนนสะสมของฉัน", "🔒 เปลี่ยนรหัสผ่าน"])
     st.divider()
     if st.button("ออกจากระบบ", use_container_width=True):
         del st.session_state["user"]
         st.rerun()
 
 st.markdown("""
-<div class="hero"><h1>♻️ Eco-Point YRC School</h1>
+<div class="hero"><h1>🌿 ♻️ Eco-Point YRC School</h1>
 <p>แยกขยะวันนี้ สร้างโลกที่ดีในวันหน้า · โรงเรียนยุพราชวิทยาลัย</p></div>
 """, unsafe_allow_html=True)
 
-if menu == "🏠 ภาพรวม":
+if menu == "🏡 ภาพรวมกิจกรรม":
     summary = get_student_summary()
     transactions = get_transactions()
-    st.subheader("📊 ภาพรวมกิจกรรมการคัดแยกขยะ")
+    st.markdown('<div class="section-title"><span class="section-icon">📊</span>ภาพรวมกิจกรรมการคัดแยกขยะ</div>', unsafe_allow_html=True)
     count_students = len(summary)
     total_points = int(summary["คะแนนสะสม"].sum()) if not summary.empty else 0
     levels = get_levels()
@@ -358,18 +366,18 @@ if menu == "🏠 ภาพรวม":
     with c: metric("ผู้ได้รับเหรียญ Bronze ขึ้นไป", champion, " คน")
     with d: metric("รายการบันทึก", len(transactions), " ครั้ง")
     if not summary.empty:
-        st.markdown("#### 🥇 10 อันดับคะแนนสะสมสูงสุด")
+        st.markdown("#### 🥇 10 อันดับผู้พิทักษ์โลก")
         top = summary.sort_values("คะแนนสะสม", ascending=False).head(10).copy()
         top.insert(0, "อันดับ", range(1, len(top)+1))
         st.dataframe(top[["อันดับ","ชื่อ-สกุล","ชั้น","เลขที่","คะแนนสะสม","ระดับรางวัล"]], use_container_width=True, hide_index=True)
-        st.markdown("#### 📈 คะแนนสะสมแยกตามห้องเรียน")
+        st.markdown("#### 🏫 คะแนนสะสมแยกตามห้องเรียน")
         by_class = summary.groupby("ชั้น", as_index=False)["คะแนนสะสม"].sum().sort_values("ชั้น")
         st.bar_chart(by_class.set_index("ชั้น"))
     else:
         st.info("ยังไม่มีข้อมูลนักเรียน เริ่มต้นโดยเพิ่มรายชื่อนักเรียนในเมนู “จัดการนักเรียน”")
 
-elif menu == "📝 บันทึกคะแนน":
-    st.subheader("📝 บันทึกการนำขยะมาแยก")
+elif menu == "♻️ บันทึกการแยกขยะ":
+    st.markdown('<div class="section-title"><span class="section-icon">♻️</span>บันทึกการนำขยะมาแยก</div>', unsafe_allow_html=True)
     students = get_students()
     if students.empty:
         st.warning("ยังไม่มีรายชื่อนักเรียน กรุณาเพิ่มนักเรียนก่อน")
@@ -398,8 +406,8 @@ elif menu == "📝 บันทึกคะแนน":
             except ValueError as e:
                 st.warning(str(e))
 
-elif menu == "👩‍🎓 จัดการนักเรียน":
-    st.subheader("👩‍🎓 จัดการข้อมูลนักเรียนและบัญชีเข้าใช้งาน")
+elif menu == "🎓 จัดการนักเรียน":
+    st.markdown('<div class="section-title"><span class="section-icon">🎓</span>จัดการข้อมูลนักเรียนและบัญชีเข้าใช้งาน</div>', unsafe_allow_html=True)
     with st.expander("➕ เพิ่มนักเรียนและสร้างบัญชีผู้ใช้", expanded=True):
         with st.form("add_student"):
             a,b,c = st.columns([2,1,1])
@@ -435,8 +443,8 @@ elif menu == "👩‍🎓 จัดการนักเรียน":
                 st.success("ระงับบัญชีแล้ว (ข้อมูลคะแนนเดิมยังคงอยู่)")
                 st.rerun()
 
-elif menu == "🏆 ตารางคะแนนและประวัติ":
-    st.subheader("🏆 ตารางคะแนนสะสมและประวัติ")
+elif menu == "🏅 ตารางคะแนนและประวัติ":
+    st.markdown('<div class="section-title"><span class="section-icon">🏆</span>ตารางคะแนนสะสมและประวัติ</div>', unsafe_allow_html=True)
     summary = get_student_summary()
     if summary.empty:
         st.info("ยังไม่มีข้อมูล")
@@ -453,8 +461,8 @@ elif menu == "🏆 ตารางคะแนนและประวัติ"
         st.dataframe(transactions, use_container_width=True, hide_index=True)
         st.download_button("⬇️ ดาวน์โหลดรายการทั้งหมด CSV", transactions.to_csv(index=False).encode("utf-8-sig"), "eco_point_transactions.csv", "text/csv")
 
-elif menu == "⚙️ ตั้งค่ารางวัล / สำรองข้อมูล":
-    st.subheader("⚙️ ตั้งค่าเกณฑ์เหรียญรางวัล")
+elif menu == "🛠️ ตั้งค่าระบบ / สำรองข้อมูล":
+    st.markdown('<div class="section-title"><span class="section-icon">⚙️</span>ตั้งค่าเกณฑ์เหรียญรางวัล</div>', unsafe_allow_html=True)
     levels = get_levels()
     with st.form("level_settings"):
         a,b,c = st.columns(3)
@@ -480,14 +488,14 @@ elif menu == "⚙️ ตั้งค่ารางวัล / สำรอง�
     if not all_tx.empty:
         st.download_button("⬇️ ส่งออกข้อมูลคะแนนทั้งหมด CSV", all_tx.to_csv(index=False).encode("utf-8-sig"), "eco_point_yrc_export.csv", "text/csv")
 
-elif menu == "🙋 คะแนนของฉัน":
+elif menu == "🌟 คะแนนสะสมของฉัน":
     student = get_student(user["student_id"])
     if not student:
         st.error("ไม่พบข้อมูลนักเรียนที่เชื่อมกับบัญชีนี้")
     else:
         total = get_total(student["id"])
         current_level = level_for(total)
-        st.subheader(f"🙋 สวัสดี {student['full_name']}")
+        st.markdown(f'<div class="section-title"><span class="section-icon">👋</span>สวัสดี {student["full_name"]}</div>', unsafe_allow_html=True)
         st.caption(f"{student['class_name']} · เลขที่ {student['student_no']}")
         a,b,c = st.columns(3)
         with a: metric("คะแนนสะสม", total, " แต้ม")
@@ -501,7 +509,7 @@ elif menu == "🙋 คะแนนของฉัน":
         else:
             st.success("🏆 ยอดเยี่ยม! คุณได้รับระดับ Gold แล้ว")
         history = get_transactions(student["id"])
-        st.markdown("#### 📚 ประวัติการแยกขยะของฉัน")
+        st.markdown("#### 🗂️ ประวัติการแยกขยะของฉัน")
         if history.empty:
             st.info("ยังไม่มีรายการสะสมคะแนน")
         else:
@@ -520,7 +528,7 @@ elif menu == "🙋 คะแนนของฉัน":
             st.caption(f"สะสมให้ครบ {levels['Bronze']} แต้ม เพื่อปลดล็อกใบประกาศเกียรติคุณ")
 
 elif menu == "🔑 เปลี่ยนรหัสผ่าน":
-    st.subheader("🔑 เปลี่ยนรหัสผ่าน")
+    st.markdown('<div class="section-title"><span class="section-icon">🔐</span>เปลี่ยนรหัสผ่าน</div>', unsafe_allow_html=True)
     with st.form("change_password"):
         old = st.text_input("รหัสผ่านปัจจุบัน", type="password")
         new = st.text_input("รหัสผ่านใหม่ (อย่างน้อย 8 ตัวอักษร)", type="password")
